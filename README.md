@@ -15,7 +15,7 @@ plugin: ./plugins/file_plugin/file_plugin.so
 plugin_config_file_path: path
 ```
 
-`manage_network` - if defined, `luks-key` will try to bring network up and retrieve configuration via DHCP (needed if plugin uses network to retrieve key).
+`manage_network` - if defined, `luks-key` will try to bring network up and retrieve configuration via DHCP (needed if plugin uses network to retrieve key). `dhclient` is used if available, otherwise `dhcpcd` (e.g. EL10). Both run `/usr/sbin/luks-dhcp.sh` as the hook script.
 
 `keystore_path` - path where `secret.key` file will be stored. It will be mounted automatically mounted as tmpfs.
 
